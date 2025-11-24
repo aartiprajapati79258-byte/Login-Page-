@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modern Glass UI Login</title>
+  <style>
+    :root{
+      --glass-bg: rgba(255,255,255,0.08);
+      --glass-border: rgba(255,255,255,0.12);
+      --accent: #ff9f1c;
+      --accent-2: #6a11cb;
+      --success: #4caf50;
+      --danger: #ff5252;
+      --glass-blur: 12px;
+      --card-w: 380px;
+      --radius: 14px;
+      --glass-contrast: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: radial-gradient(600px 400px at 10% 20%, rgba(255,255,255,0.03), transparent 10%),
+                  linear-gradient(135deg, var(--accent-2), #8f94fb 60%, #5eead4 120%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      color: #fff;
+    }
+
+    /* container */
+    .wrap{
+      width:100%;
+      max-width:calc(var(--card-w) + 40px);
+      display:flex;
+      gap:24px;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* card */
+    .card{
+      width:var(--card-w);
+      padding:28px;
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 10px 30px rgba(10,10,20,0.25);
+      position:relative;
+      overflow:hidden;
+      transition:transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 20px 40px rgba(10,10,30,0.35); }
+
+    /* glow accent */
+    .card::before{
+      content:"";
+      position:absolute; inset:-30% -40% auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,159,28,0.12), transparent 20%),
+                  radial-gradient(circle at 70% 70%, rgba(106,17,203,0.08), transparent 25%);
+      transform: rotate(10deg);
+      pointer-events:none;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:12px; margin-bottom:6px;
+    }
+    .logo{
+      width:46px; height:46px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+      display:flex; align-items:center; justify-content:center;
+      font-weight:700; color:#fff; font-size:20px; border:1px solid rgba(255,255,255,0.06);
+    }
+    h1{ margin:0; font-size:20px; letter-spacing:0.2px; font-weight:600; }
+    p.lead{ margin:6px 0 20px 0; font-size:13px; color:rgba(255,255,255,0.85) }
+
+    form{ display:flex; flex-direction:column; gap:12px; }
+
+    /* floating label input */
+    .field{
+      position:relative;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    input[type="text"], input[type="password"], input[type="email"]{
+      width:100%;
+      padding:14px 46px 14px 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      border-radius:10px;
+      color:white;
+      outline:none;
+      font-size:15px;
+      transition: box-shadow .18s, transform .18s, border-color .18s;
+    }
+    input:focus{ box-shadow: 0 6px 20px rgba(0,0,0,0.35); border-color: rgba(255,255,255,0.16); transform: translateY(-1px); }
+
+    label.floating{
+      position:absolute;
+      left:12px;
+      top:50%;
+      transform:translateY(-50%);
+      pointer-events:none;
+      color:rgba(255,255,255,0.65);
+      font-size:13px;
+      transition: all .18s ease;
+    }
+    input:not(:placeholder-shown) + label.floating,
+    input:focus + label.floating{
+      top:6px; transform:none; font-size:11px; color:rgba(255,255,255,0.9);
+    }
+
+    /* icons inside input */
+    .field .icon{
+      position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:16px; opacity:0.9; cursor:pointer;
+      background:transparent; border:none; color:rgba(255,255,255,0.9);
+    }
+
+    .row{ display:flex; gap:12px; align-items:center; justify-content:space-between; font-size:13px; color:rgba(255,255,255,0.9) }
+    .remember{ display:flex; gap:8px; align-items:center; }
+    .remember input{ width:16px; height:16px; transform:translateY(1px); accent-color:var(--accent); }
+
+    /* main button */
+    .btn{
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      background: linear-gradient(90deg, var(--accent), #ffb86b);
+      color:#111;
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s;
+      box-shadow: 0 8px 20px rgba(255,159,28,0.12), inset 0 -2px 0 rgba(0,0,0,0.06);
+    }
+    .btn:active{ transform: translateY(1px) scale(.998); }
+    .btn.ghost{
+      background:transparent; border:1px solid rgba(255,255,255,0.08); color: white;
+    }
+
+    .links{ text-align:center; margin-top:6px; font-size:13px }
+    .links a{ color:rgba(255,255,255,0.9); text-decoration:none; font-weight:600 }
+    .links a:hover{ text-decoration:underline }
+
+    /* small helper text */
+    .hint{ font-size:12px; color:rgba(255,255,255,0.75) }
+
+    /* error / success messages */
+    .message{
+      display:flex; align-items:center; gap:10px;
+      padding:10px; border-radius:10px; font-size:13px;
+      border:1px solid transparent; margin-bottom:6px;
+    }
+    .message.error{ background: linear-gradient(180deg, rgba(255,82,82,0.08), rgba(255,82,82,0.03)); border-color: rgba(255,82,82,0.16); color:var(--danger); }
+    .message.success{ background: linear-gradient(180deg, rgba(76,175,80,0.06), rgba(76,175,80,0.02)); border-color: rgba(76,175,80,0.12); color:var(--success); }
+
+    /* shake animation */
+    @keyframes shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+    .shake{ animation: shake .45s cubic-bezier(.36,.07,.19,.97); }
+
+    /* small responsive */
+    @media (max-width:420px){
+      .card{ width:96%; padding:20px; border-radius:12px; }
+      .wrap{ padding:10px }
+    }
+
+    /* signup modal (simple) */
+    .modal{
+      position:fixed; inset:0; display:grid; place-items:center; background:rgba(0,0,0,0.45);
+      opacity:0; pointer-events:none; transition:opacity .18s;
+    }
+    .modal.open{ opacity:1; pointer-events:auto; }
+    .modal-card{
+      width:360px; padding:20px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:12px; border:1px solid rgba(255,255,255,0.06); backdrop-filter: blur(8px); color:#fff;
+    }
+    .close{ float:right; cursor:pointer; color:rgba(255,255,255,0.85); font-weight:700; }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="card" id="card">
+
+      <div class="brand">
+        <div class="logo">MG</div>
+        <div>
+          <h1>Modern Glass Login</h1>
+          <p class="lead">Sign in to your account — secure and stylish.</p>
+        </div>
+      </div>
+
+      <div id="msgArea" aria-live="polite"></div>
+
+      <form id="loginForm" autocomplete="on" onsubmit="return false;">
+        <div class="field" style="margin-top:6px;">
+          <input id="username" type="text" placeholder=" " autocomplete="username" required />
+          <label class="floating" for="username">Username or Email</label>
+        </div>
+
+        <div class="field" style="margin-top:2px;">
+          <input id="password" type="password" placeholder=" " autocomplete="current-password" required />
+          <label class="floating" for="password">Password</label>
+          <button type="button" class="icon" id="togglePass" title="Show / hide password">👁️</button>
+        </div>
+
+        <div class="row" style="margin-top:2px;">
+          <label class="remember"><input id="remember" type="checkbox" /> Remember me</label>
+          <a href="#" id="forgot">Forgot?</a>
+        </div>
+
+        <button class="btn" id="loginBtn" style="margin-top:10px">Sign in</button>
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="btn ghost" id="btnGoogle" type="button" aria-label="Sign in with Google">Sign in with Google</button>
+          <button class="btn ghost" id="btnGithub" type="button" aria-label="Sign in with Github">Github</button>
+        </div>
+
+        <div class="links" style="margin-top:12px">
+          <span class="hint">Don't have an account? <a href="#" id="openSignup">Create one</a></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <strong id="signupTitle">Create account</strong>
+        <span class="close" id="closeModal">✕</span>
+      </div>
+      <p style="opacity:0.85; margin-top:8px; font-size:13px">Quick sign up (client only demo).</p>
+      <div style="margin-top:12px;">
+        <input id="su_name" type="text" placeholder=" " style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:white" />
+        <input id="su_email" type="email" placeholder=" " style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:white; margin-top:8px" />
+        <input id="su_pass" type="password" placeholder=" " style="width:100%; padding:10px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:white; margin-top:8px" />
+        <button id="createAccount" class="btn" style="margin-top:12px">Create account</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const loginForm = document.getElementById('loginForm');
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const togglePass = document.getElementById('togglePass');
+    const loginBtn = document.getElementById('loginBtn');
+    const msgArea = document.getElementById('msgArea');
+    const card = document.getElementById('card');
+    const remember = document.getElementById('remember');
+    const modal = document.getElementById('modal');
+    const openSignup = document.getElementById('openSignup');
+    const closeModal = document.getElementById('closeModal');
+    const createAccount = document.getElementById('createAccount');
+
+    // Demo credentials
+    const DEMO_USER = 'admin';
+    const DEMO_PASS = '12345';
+
+    // Load saved username if "remember me"
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('mg_login_user');
+      if(saved){ username.value = saved; remember.checked = true; }
+    });
+
+    // Toggle password visibility
+    togglePass.addEventListener('click', () => {
+      if(password.type === 'password'){ password.type = 'text'; togglePass.textContent = '🙈'; }
+      else { password.type = 'password'; togglePass.textContent = '👁️'; }
+      password.focus();
+    });
+
+    // Small helper to show messages
+    function showMessage(text, type='error', timeout=3000){
+      msgArea.innerHTML = `<div class="message ${type}">${text}</div>`;
+      if(type==='error'){ card.classList.add('shake'); setTimeout(()=>card.classList.remove('shake'), 450); }
+      if(timeout) setTimeout(()=> { if(msgArea.firstChild) msgArea.removeChild(msgArea.firstChild); }, timeout);
+    }
+
+    // Fake login validation (client-side demo)
+    loginBtn.addEventListener('click', () => {
+      const u = username.value.trim();
+      const p = password.value;
+
+      // Basic validation
+      if(!u || !p){
+        showMessage('Please provide username and password.', 'error');
+        return;
+      }
+
+      // If "remember me" is checked store username
+      if(remember.checked) localStorage.setItem('mg_login_user', u);
+      else localStorage.removeItem('mg_login_user');
+
+      // Demo check (replace with real server call)
+      if((u === DEMO_USER || u.toLowerCase() === 'admin@example.com') && p === DEMO_PASS){
+        showMessage('Welcome back! Redirecting...', 'success', 2000);
+        // Simulate redirect after success
+        setTimeout(()=> {
+          // Replace this block with actual post-login behavior
+          alert('Login successful — now you can load the dashboard (demo).');
+        }, 900);
+      } else {
+        showMessage('Invalid username or password.', 'error', 3200);
+      }
+    });
+
+    // Enter key to submit
+    [username, password].forEach(el => el.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') loginBtn.click();
+    }));
+
+    // Signup modal behavior
+    openSignup.addEventListener('click', (e) => { e.preventDefault(); modal.classList.add('open'); document.getElementById('su_name').focus(); });
+    closeModal.addEventListener('click', ()=> modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('open'); });
+
+    // Create account demo
+    createAccount.addEventListener('click', () => {
+      const n = document.getElementById('su_name').value.trim();
+      const e = document.getElementById('su_email').value.trim();
+      const pw = document.getElementById('su_pass').value;
+      if(!n || !e || !pw){ alert('Please fill all fields'); return; }
+      // Demo: store email in localStorage (never store passwords in plain text in real apps)
+      localStorage.setItem('mg_account_'+e, JSON.stringify({name:n,email:e}));
+      alert('Account created (demo). You can now sign in using demo credentials.');
+      modal.classList.remove('open');
+    });
+
+    // Small accessibility improvement: remove message on input
+    [username, password].forEach(i => i.addEventListener('input', ()=> { if(msgArea.firstChild) msgArea.removeChild(msgArea.firstChild); }));
+  </script>
+</body>
+</html>
